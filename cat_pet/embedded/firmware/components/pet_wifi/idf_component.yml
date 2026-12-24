@@ -1,0 +1,3 @@
+dependencies:
+  # In ESP-IDF 6.1 esp_wifi already includes the Wi-Fi Remote frontend.
+  espressif/esp_hosted: "2.12.12"

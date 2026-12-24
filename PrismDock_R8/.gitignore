@@ -1,0 +1,9 @@
+# The optional assembly project embeds the external board geometry.
+/PrismDock_40_R8.blend
+!/PrismDock_40_R8_Parts.blend
+/src/WT9932P4C61-TINY_V1.1.json.gz
+*.[sS][tT][eE][pP]
+*.[sS][tT][pP]
+*.blend[0-9]*
+/.venv*/
+__pycache__/

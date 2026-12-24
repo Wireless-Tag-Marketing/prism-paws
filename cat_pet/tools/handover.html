@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>KuroCat · 换班检查</title>
+<style>
+  body { margin: 0 auto; max-width: 1150px; padding: 8px; background: #f7f4ed; color: #393337; font: 14px "Microsoft YaHei UI", sans-serif }
+  header, section { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+  header { padding: 0 8px 8px; font-size: 15px }
+  section { border-top: 1px solid #dfd7c8; padding: 4px 8px; background: #fffdfa }
+  aside { flex: 1; min-width: 130px }
+  nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-top: 6px }
+  button { padding: 4px; border: 1px solid #dfd7c8; border-radius: 6px; background: white; font: inherit; cursor: pointer }
+  button:disabled { opacity: .5; cursor: wait }
+  button[aria-pressed=true] { border-color: #b05238; color: #962e17; background: #fff1e9 }
+  .error { color: #a21d20 }
+  article { flex: 3; display: flex; justify-content: space-evenly; gap: 2px; min-width: 0 }
+  canvas { height: clamp(94px, calc((100vh - 120px)/var(--rows)), 206px); min-width: 0; object-fit: contain; cursor: zoom-in }
+  dialog { border: 0; border-radius: 12px; background: #fffdfa; text-align: center }
+  dialog::backdrop { background: #39291e77 }
+  dialog canvas { display: block; width: auto; height: auto; max-width: 86vw; max-height: 74vh; cursor: zoom-out }
+</style>
+<header><strong>换班检查</strong><span>原位　·　两猫碰面　·　接班落座</span><output>正在准备…</output></header>
+<main></main>
+<dialog></dialog>
+<script type="module">
+  const status = document.querySelector('output');
+  const main = document.querySelector('main');
+  const zoom = document.querySelector('dialog');
+  zoom.onclick = () => zoom.close();
+  const make = tag => document.createElement(tag);
+  const stage = make('canvas');
+  stage.width = 768;
+  stage.height = 296;
+  const ctx = stage.getContext('2d', {willReadFrequently:true});
+  ctx.scale(.5, .5);
+
+  function snapshot(single, label) {
+    const canvas = make('canvas');
+    canvas.width = single ? 296 : stage.width;
+    canvas.height = stage.height;
+    canvas.getContext('2d').drawImage(stage, single ? -134 : 0, 0);
+    canvas.title = label;
+    canvas.onclick = () => {
+      const copy = make('canvas');
+      copy.width = canvas.width;
+      copy.height = canvas.height;
+      copy.getContext('2d').drawImage(canvas, 0, 0);
+      zoom.replaceChildren(copy, label);
+      zoom.showModal();
+    };
+    return canvas;
+  }
+
+  function checkFrame(time, both) {
+    const {data} = ctx.getImageData(0, 0, stage.width, stage.height);
+    let left = 0, right = 0, hash = 0;
+    for (let i = 0; i < data.length; i += 16) {
+      if (data[i+3] < 128) continue;
+      if ((i / 4) % stage.width < 410) left++;
+      else right++;
+      hash = Math.imul(hash ^ i ^ data[i] ^ (data[i+1] << 8) ^ (data[i+2] << 16), 16777619);
+    }
+    if (left + right < 1000) throw Error(time + ' 秒画面为空');
+    if (both && Math.min(left, right) < 1000) throw Error(time + ' 秒缺少一只猫');
+    return hash;
+  }
+
+  async function run() {
+    const [{prepareActorScene}, {castContact, castDuration, isCastSkin}, {BUILTIN_WEB_CATS},
+      {buildNameTagConfigForCat}, {config, cats}] = await Promise.all([
+      import('/src/handoverLite/scene.ts'), import('/src/handoverLite/cast.ts'),
+      import('/src/builtinCats.ts'), import('/src/catNameTag.ts'), fetch('/profiles.json').then(r => r.json()),
+    ]);
+    const ids = Object.keys(config.catNameTags);
+    main.style.setProperty('--rows', ids.length);
+    const name = id => config.catNameTags[id].name;
+    const skins = [...cats, ...BUILTIN_WEB_CATS];
+    const rows = ids.map(from => {
+      const row = make('section'), aside = make('aside'), nav = make('nav'), frames = make('article');
+      aside.append(name(from) + ' 交班给', nav);
+      row.append(aside, frames);
+      main.append(row);
+      return {from, nav, frames};
+    });
+
+    async function sample(from, to) {
+      const gear = new Map();
+      for (const id of [from, to]) {
+        const skin = skins.find(s => s.id === id);
+        if (!isCastSkin(skin)) throw Error(id + ' 不在换班名单中');
+        const nameTag = buildNameTagConfigForCat({...config, catId:id, builtin:skin.builtin, customCatName:skin.name});
+        gear.set(id, {collar:config.collarColor, headphones:false, nameTag});
+      }
+      const seen = new Set();
+      const scene = await prepareActorScene(from, to, id => {
+        seen.add(id);
+        return gear.get(id);
+      });
+      try {
+        const shots = [], hashes = new Set(), meeting = 1.05, end = castDuration - .02;
+        for (const t of [0, .36, castContact - .04, castContact, castContact + .08, meeting, 2.4, 3.8, end]) {
+          scene.pumpWarmup?.(5);
+          ctx.clearRect(0, 0, 1536, 592);
+          scene.paintCats(ctx, t);
+          hashes.add(checkFrame(t, t === castContact || t === meeting));
+          if (t === 0 || t === meeting || t === end) {
+            shots.push(snapshot(t !== meeting, name(from) + ' → ' + name(to) + '　' + t + ' 秒'));
+          }
+        }
+        if (hashes.size < 5) throw Error('动作变化不足');
+        if (!seen.has(from) || !seen.has(to)) throw Error('没有分别读取两只猫的配饰');
+        return shots;
+      } finally {
+        scene.dispose();
+      }
+    }
+
+    // Visit one cycle first so all cats appear as residents and guests before testing the other pairs.
+    let passed = 0, done = 0;
+    const total = ids.length * (ids.length - 1);
+    for (let offset = 1; offset < ids.length; offset++) {
+      for (const [i, {from, nav, frames}] of rows.entries()) {
+        const to = ids[(i + offset) % ids.length];
+        const button = make('button');
+        button.disabled = true;
+        button.textContent = name(to);
+        nav.append(button);
+        status.textContent = '已检查 ' + done + ' / ' + total + '　' + name(from) + ' → ' + name(to);
+        let shots;
+        try {
+          shots = await sample(from, to);
+          passed++;
+        } catch (error) {
+          console.error(from, to, error);
+          button.className = 'error';
+          button.textContent += ' ×';
+          button.title = error.message;
+          shots = [error.message];
+        }
+        done++;
+        button.disabled = false;
+        button.onclick = () => {
+          for (const b of nav.children) b.setAttribute('aria-pressed', b === button);
+          frames.replaceChildren(...shots);
+        };
+        if (offset === 1) button.click();
+      }
+    }
+    status.textContent = passed + ' / ' + total + ' 通过';
+    if (passed !== total) status.className = 'error';
+  }
+  run().catch(error => {
+    status.textContent = error.message;
+    status.className = 'error';
+    console.error(error);
+  });
+</script>
+</html>

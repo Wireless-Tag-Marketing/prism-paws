@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>KuroCat · 选猫预览</title>
+<style>
+  body { margin: 0; background: #f7f4ed; color: #393337; text-align:center; font: 16px "Microsoft YaHei UI", sans-serif }
+  #stage { margin: auto; width: min(94vw, 67vh); aspect-ratio: 1.07 }
+  canvas { width:100%; height:100% }
+  nav { display:flex; gap:10px; justify-content:center; padding: 8px }
+  button { border:1px solid #e4dcd2; border-radius:14px; background:white; padding:10px; font:inherit; cursor:pointer }
+  button[aria-pressed=true] { border-color:#c64e34; color:#b03620 }
+  img { display:block; object-fit:contain; height:18vh; width:min(14vw,22vh); margin-bottom:6px }
+</style>
+<div id="stage"><canvas></canvas></div>
+<output>正在渲染名牌与外观…</output>
+<nav></nav>
+<script type="module">
+  import { KuroCatEngine3D } from '/src/catEngine3d.ts';
+  import { BUILTIN_WEB_CATS } from '/src/builtinCats.ts';
+  import { buildNameTagConfigForCat } from '/src/catNameTag.ts';
+  const { config, cats, nonce } = await (await fetch('/profiles.json')).json();
+  const stage = document.querySelector('#stage');
+  let engine;
+  const output = document.querySelector('output');
+  const entries = Object.entries(config.catNameTags);
+  const skins = [...cats, ...BUILTIN_WEB_CATS];
+  const testing = location.hash === '#test';
+  const only = location.hash === '#echo' ? 'orange-tabby' : location.hash === '#paopao' ? 'paopao' : null;
+  const fixedHeights = new Map([['orange-tabby', 614], ['paopao', 610]]);
+  async function save(id, url) {
+    const body = await (await fetch(url)).blob();
+    const res = await fetch('/export/'+id, {method:'POST', headers:{'X-Portrait':nonce}, body});
+    if (!res.ok) throw Error('Export failed for ' + id);
+  }
+  function offlineBase() {
+    // The P4 animates eyelids and both forelegs over the same frozen pose.
+    const parts = [
+      ...engine.eyes.flatMap(e => [e.mesh, e.closedArc, e.happyArc, e.squintSlit, e.blush]),
+      ...engine.arms.flatMap(a => [a.paw, a.limb.fill.mesh, ...a.limb.caps]),
+    ];
+    const visible = parts.map(p => p.visible);
+    try {
+      parts.forEach(p => p.visible = false);
+      return engine.capturePoseDataUrl('current', 758, 710);
+    } finally {
+      parts.forEach((p, i) => p.visible = visible[i]);
+    }
+  }
+  const tagFor = (skin, collarColor) => buildNameTagConfigForCat({
+    ...config, catId:skin.id, builtin:skin.builtin, customCatName:skin.name, collarColor,
+  });
+  function resetPose() {
+    // Reset the animation clock and cached limb positions for each offline mask.
+    engine?.dispose();
+    const canvas = document.createElement('canvas');
+    stage.replaceChildren(canvas);
+    engine = new KuroCatEngine3D(canvas, {embedded:true});
+    engine.handoverNameTagFor = tagFor;
+    engine.showKeyBubbles = config.showKeyBubbles;
+    engine.resize();
+  }
+  function show(id, animate = false) {
+    const skin = skins.find(c => c.id === id);
+    if (!skin) throw Error('Missing ' + id);
+    if (animate) engine.transitionToSkin(skin);
+    else engine.setCatSkin(skin);
+    engine.setCollar(config.collarColor);
+    engine.setNameTag(tagFor(skin, config.collarColor));
+    if (!engine.getNameTagConfig().enabled) throw Error('Tag hidden for ' + id);
+    document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===id));
+  }
+  if (!testing) Object.assign(stage.style, { width:'535px', height:'500px' });
+  const exports = new Map();
+  await document.fonts.ready;
+  for (const [id, tag] of entries) {
+    const button = document.createElement('button');
+    button.dataset.id = id;
+    button.disabled = true;
+    button.append(tag.name);
+    button.onclick = () => show(id, true);
+    document.querySelector('nav').append(button);
+    if (testing || (only && id !== only)) continue;
+    resetPose();
+    show(id);
+    for (let frame=0; frame<10; frame++) {
+      // Use a fixed pose for the offline renderer's blink and wrist masks.
+      engine.update(1 / 60);
+    }
+    const url = engine.capturePoseDataUrl('current', fixedHeights.has(id) ? 758 : 760, 710);
+    const image = new Image();
+    image.src = url;
+    const base = id === 'paopao' ? offlineBase() : null;
+    if (fixedHeights.has(id)) {
+      const check = base ? [image, Object.assign(new Image(), {src:base})] : [image];
+      await Promise.all(check.map(img => img.decode()));
+      if (check.some(img => img.naturalWidth !== 660 || img.naturalHeight !== fixedHeights.get(id))) {
+        output.textContent = tag.name + ' 构图已改变，请先核对离线图集的眼睛和前爪位置。未覆盖原图。';
+        throw Error('Unexpected portrait size for ' + id);
+      }
+    }
+    button.prepend(image);
+    exports.set(id, url);
+    if (base) exports.set('paopao-base', base);
+  }
+  for (const [id, url] of exports) await save(id, url);
+  if (!engine) resetPose();
+  if (!testing) {
+    stage.removeAttribute('style');
+    engine.resize();
+  }
+  if (!only) show(config.catBreed);
+  engine.start();
+  document.querySelectorAll('button').forEach(b=>b.disabled=false);
+  const prefix = testing ? '' : '已导出 ' + (only ? config.catNameTags[only].name : entries.length + ' 张预览图') + '　·　';
+  setInterval(() => {
+    output.textContent = prefix + (engine.isHandoverActive()
+      ? '换班中…' : engine.getNameTagConfig().name + ' 在岗　·　点击换班，按字母键测试气泡');
+  }, 100);
+  window.addEventListener('keydown', e=>engine.onKeyDown(e.keyCode, e.repeat));
+  window.addEventListener('keyup', e=>engine.onKeyUp(e.keyCode));
+  window.addEventListener('resize', ()=>engine.resize());
+</script>
+</html>

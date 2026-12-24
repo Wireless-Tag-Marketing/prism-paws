@@ -1,0 +1,154 @@
+{
+  "blender": "5.2.1 LTS",
+  "unit": "mm",
+  "USB_center_x": [
+    -5.87046,
+    6.58494
+  ],
+  "USB_center_z": [
+    8.8662,
+    14.4662
+  ],
+  "PCB_bottom": [
+    5.6,
+    11.2
+  ],
+  "header_length": 8.54,
+  "pin_clearance": 0.66,
+  "nominal_contact_z": [
+    7.2,
+    14.2
+  ],
+  "opening": [
+    11.65,
+    7.4
+  ],
+  "central_web": 0.8054,
+  "plug_test": [
+    11.0,
+    6.6,
+    1.9
+  ],
+  "ledge_to_lid": 0.28,
+  "assembly_test": {
+    "board_sweep": 76.0,
+    "module_sweep": 85.0,
+    "rail_step": 0.25,
+    "rail_samples": 341,
+    "cable_step": 0.5,
+    "cable_samples": 171,
+    "board_contact_offset": 0.012,
+    "rail_contact_offset": 0.015
+  },
+  "FFC": [
+    {
+      "bend_radii": [
+        3.52192,
+        3.625
+      ],
+      "free": 92.9986,
+      "total": 100.0,
+      "width": 16.1,
+      "thickness": 0.3,
+      "angle_deg": -0.0,
+      "front_Y": -20.8419,
+      "rear_Y": 38.2
+    },
+    {
+      "bend_radii": [
+        3.68,
+        3.0
+      ],
+      "free": 92.9985,
+      "total": 100.0,
+      "width": 16.1,
+      "thickness": 0.3,
+      "angle_deg": -4.49,
+      "front_Y": -20.634,
+      "rear_Y": 39.05
+    }
+  ],
+  "mesh": {
+    "shell": {
+      "size_mm": [
+        56.8,
+        96.7,
+        30.4
+      ],
+      "triangles": 19336,
+      "volume_cm3": 44.48,
+      "nonmanifold_or_misoriented_edges": 0,
+      "tiny_faces": 0,
+      "nonadjacent_triangle_intersections": 0,
+      "euler": -34
+    },
+    "deck": {
+      "size_mm": [
+        51.9,
+        91.8,
+        4.8
+      ],
+      "triangles": 10710,
+      "volume_cm3": 6.245,
+      "nonmanifold_or_misoriented_edges": 0,
+      "tiny_faces": 0,
+      "nonadjacent_triangle_intersections": 0,
+      "euler": -16
+    },
+    "plain": {
+      "size_mm": [
+        39.6,
+        28.03,
+        77.85
+      ],
+      "triangles": 8252,
+      "volume_cm3": 6.947,
+      "nonmanifold_or_misoriented_edges": 0,
+      "tiny_faces": 0,
+      "nonadjacent_triangle_intersections": 0,
+      "euler": -2
+    },
+    "pinned": {
+      "size_mm": [
+        39.6,
+        28.03,
+        77.85
+      ],
+      "triangles": 9436,
+      "volume_cm3": 9.689,
+      "nonmanifold_or_misoriented_edges": 0,
+      "tiny_faces": 0,
+      "nonadjacent_triangle_intersections": 0,
+      "euler": -2
+    }
+  },
+  "features": {
+    "Bare": {
+      "contact_faces_z": [
+        7.2,
+        7.2,
+        7.2,
+        7.2
+      ],
+      "gate_movement_from_flush_mm": {
+        "inward": 0.22,
+        "rearward_with_lid": 0.21,
+        "upward_in_base": 0.3
+      }
+    },
+    "Pins": {
+      "contact_faces_z": [
+        14.2,
+        14.2,
+        14.2,
+        14.2
+      ],
+      "gate_movement_from_flush_mm": {
+        "inward": 0.22,
+        "rearward_with_lid": 0.21,
+        "upward_in_base": 0.3
+      }
+    }
+  },
+  "digital_clashes": []
+}

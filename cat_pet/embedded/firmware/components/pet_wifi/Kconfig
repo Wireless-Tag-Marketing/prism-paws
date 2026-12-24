@@ -1,0 +1,17 @@
+menu "Cat companion Wi-Fi"
+    config PET_WIFI_SSID
+        string "2.4 GHz Wi-Fi SSID"
+        default ""
+        help
+            Fallback when no USB-provisioned profile exists in NVS.
+            Leave this empty to skip Wi-Fi association until provisioned.
+            The SSID is at most 32 bytes including all UTF-8 bytes.
+
+    config PET_WIFI_PASSWORD
+        string "WPA2/WPA3 personal passphrase"
+        default ""
+        help
+            Enter 8 to 63 bytes or leave empty for an open AP.
+            These values are compiled into the local
+            firmware. Keep the configured binary and sdkconfig private.
+endmenu

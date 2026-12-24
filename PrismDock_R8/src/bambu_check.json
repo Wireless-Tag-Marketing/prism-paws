@@ -1,0 +1,288 @@
+{
+  "units": "millimeter",
+  "tolerance_mm": 0.0001,
+  "plates": {
+    "Slides_Only": {
+      "return_code": 0,
+      "status": "Success.",
+      "part_count": 2,
+      "parts": [
+        {
+          "name": "Slide_No_Pins",
+          "stl": "03_No_Pins.stl",
+          "exported": "obj_1_Slide_No_Pins.stl",
+          "triangles": 8252,
+          "size_mm": [
+            39.6,
+            28.02999,
+            77.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 9.06e-06,
+          "max_vertex_error_mm": 1.1063e-05
+        },
+        {
+          "name": "Slide_With_Pins",
+          "stl": "03_With_Pins.stl",
+          "exported": "obj_2_Slide_With_Pins.stl",
+          "triangles": 9436,
+          "size_mm": [
+            39.6,
+            28.03001,
+            77.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 6.199e-06,
+          "max_vertex_error_mm": 6.384e-06
+        }
+      ]
+    },
+    "Slim_No_Pins": {
+      "return_code": 0,
+      "status": "Success.",
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Slim_R8",
+          "stl": "01_Slim_R8.stl",
+          "exported": "obj_2_Slim_R8.stl",
+          "triangles": 19336,
+          "size_mm": [
+            56.8,
+            96.69999,
+            30.4
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 7.629e-06,
+          "max_vertex_error_mm": 1.08e-05
+        },
+        {
+          "name": "Prism_Deck_40mm",
+          "stl": "02_Prism_Deck.stl",
+          "exported": "obj_3_Prism_Deck_40mm.stl",
+          "triangles": 10710,
+          "size_mm": [
+            51.9,
+            91.80001,
+            4.8
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 3.815e-06,
+          "max_vertex_error_mm": 1.0271e-05
+        },
+        {
+          "name": "Slide_No_Pins",
+          "stl": "03_No_Pins.stl",
+          "exported": "obj_1_Slide_No_Pins.stl",
+          "triangles": 8252,
+          "size_mm": [
+            39.6,
+            28.03,
+            77.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 1.431e-06,
+          "max_vertex_error_mm": 1.2539e-05
+        }
+      ]
+    },
+    "Slim_R8_Upgrade": {
+      "return_code": 0,
+      "status": "Success.",
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Slim_R8",
+          "stl": "01_Slim_R8.stl",
+          "exported": "obj_3_Slim_R8.stl",
+          "triangles": 19336,
+          "size_mm": [
+            56.8,
+            96.7,
+            30.4
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 3.815e-06,
+          "max_vertex_error_mm": 6.894e-06
+        },
+        {
+          "name": "Slide_No_Pins",
+          "stl": "03_No_Pins.stl",
+          "exported": "obj_1_Slide_No_Pins.stl",
+          "triangles": 8252,
+          "size_mm": [
+            39.6,
+            28.03001,
+            77.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 6.199e-06,
+          "max_vertex_error_mm": 1.4887e-05
+        },
+        {
+          "name": "Slide_With_Pins",
+          "stl": "03_With_Pins.stl",
+          "exported": "obj_2_Slide_With_Pins.stl",
+          "triangles": 9436,
+          "size_mm": [
+            39.6,
+            28.03,
+            77.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 1.431e-06,
+          "max_vertex_error_mm": 1.1083e-05
+        }
+      ]
+    },
+    "Slim_With_Pins": {
+      "return_code": 0,
+      "status": "Success.",
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Slim_R8",
+          "stl": "01_Slim_R8.stl",
+          "exported": "obj_2_Slim_R8.stl",
+          "triangles": 19336,
+          "size_mm": [
+            56.8,
+            96.69999,
+            30.4
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 7.629e-06,
+          "max_vertex_error_mm": 1.08e-05
+        },
+        {
+          "name": "Prism_Deck_40mm",
+          "stl": "02_Prism_Deck.stl",
+          "exported": "obj_3_Prism_Deck_40mm.stl",
+          "triangles": 10710,
+          "size_mm": [
+            51.9,
+            91.80001,
+            4.8
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 3.815e-06,
+          "max_vertex_error_mm": 1.0271e-05
+        },
+        {
+          "name": "Slide_With_Pins",
+          "stl": "03_With_Pins.stl",
+          "exported": "obj_1_Slide_With_Pins.stl",
+          "triangles": 9436,
+          "size_mm": [
+            39.6,
+            28.03,
+            77.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 1.431e-06,
+          "max_vertex_error_mm": 1.2354e-05
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "Bare_Fit.3mf": {
+      "return_code": 0,
+      "status": "Success.",
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Bare_1_0720",
+          "stl": "Bare_1_0720.stl",
+          "exported": "obj_3_Bare_1_0720.stl",
+          "triangles": 1542,
+          "size_mm": [
+            36.4,
+            7.46,
+            8.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 9.54e-07,
+          "max_vertex_error_mm": 7.089e-06
+        },
+        {
+          "name": "Bare_2_0735",
+          "stl": "Bare_2_0735.stl",
+          "exported": "obj_2_Bare_2_0735.stl",
+          "triangles": 1676,
+          "size_mm": [
+            36.4,
+            7.61,
+            8.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 9.54e-07,
+          "max_vertex_error_mm": 8.037e-06
+        },
+        {
+          "name": "Bare_3_0750",
+          "stl": "Bare_3_0750.stl",
+          "exported": "obj_1_Bare_3_0750.stl",
+          "triangles": 1812,
+          "size_mm": [
+            36.4,
+            7.76,
+            8.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 1.907e-06,
+          "max_vertex_error_mm": 8.106e-06
+        }
+      ]
+    },
+    "Pins_Fit.3mf": {
+      "return_code": 0,
+      "status": "Success.",
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Pins_1_1420",
+          "stl": "Pins_1_1420.stl",
+          "exported": "obj_3_Pins_1_1420.stl",
+          "triangles": 1542,
+          "size_mm": [
+            36.4,
+            15.46,
+            8.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 0.0,
+          "max_vertex_error_mm": 8.204e-06
+        },
+        {
+          "name": "Pins_2_1435",
+          "stl": "Pins_2_1435.stl",
+          "exported": "obj_2_Pins_2_1435.stl",
+          "triangles": 1674,
+          "size_mm": [
+            36.4,
+            15.61,
+            8.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 0.0,
+          "max_vertex_error_mm": 9.441e-06
+        },
+        {
+          "name": "Pins_3_1450",
+          "stl": "Pins_3_1450.stl",
+          "exported": "obj_1_Pins_3_1450.stl",
+          "triangles": 1810,
+          "size_mm": [
+            36.4,
+            15.76,
+            8.85
+          ],
+          "alignment_deg": 0,
+          "max_size_error_mm": 1.907e-06,
+          "max_vertex_error_mm": 8.106e-06
+        }
+      ]
+    }
+  }
+}

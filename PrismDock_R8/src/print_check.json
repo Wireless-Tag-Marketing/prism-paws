@@ -1,0 +1,789 @@
+{
+  "units": "millimeter",
+  "stl": {
+    "01_Slim_R8": {
+      "triangles": 19336,
+      "vertices": 9634,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        56.8,
+        96.7,
+        30.4
+      ],
+      "bounds_mm": [
+        [
+          -28.4,
+          28.4
+        ],
+        [
+          -38.1,
+          58.6
+        ],
+        [
+          0.0,
+          30.4
+        ]
+      ],
+      "bed_contact_mm2": 4923.0995,
+      "volume_mm3": 44479.6929,
+      "sections_mm": {
+        "floor": 2.0,
+        "display_width": 46.7,
+        "ledge_z": 28.8
+      }
+    },
+    "02_Prism_Deck": {
+      "triangles": 10710,
+      "vertices": 5339,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        51.9,
+        91.8,
+        4.8
+      ],
+      "bounds_mm": [
+        [
+          -25.95,
+          25.95
+        ],
+        [
+          -35.65,
+          56.15
+        ],
+        [
+          0.0,
+          4.8
+        ]
+      ],
+      "bed_contact_mm2": 3035.9731,
+      "volume_mm3": 6245.1747,
+      "sections_mm": {
+        "deck": 1.6,
+        "clear": 38.2,
+        "pocket": 40.6
+      }
+    },
+    "03_No_Pins": {
+      "triangles": 8252,
+      "vertices": 4124,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        39.6,
+        28.03,
+        77.85
+      ],
+      "bounds_mm": [
+        [
+          -19.8,
+          19.8
+        ],
+        [
+          2.15,
+          30.18
+        ],
+        [
+          0.0,
+          77.85
+        ]
+      ],
+      "bed_contact_mm2": 890.5295,
+      "volume_mm3": 6947.3916,
+      "sections_mm": {
+        "panel": 4.05,
+        "usb_center_z": 8.86616,
+        "usb_width": 11.65,
+        "usb_height": 7.4,
+        "usb_septum": 0.8054
+      }
+    },
+    "03_With_Pins": {
+      "triangles": 9436,
+      "vertices": 4716,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        39.6,
+        28.03,
+        77.85
+      ],
+      "bounds_mm": [
+        [
+          -19.8,
+          19.8
+        ],
+        [
+          2.15,
+          30.18
+        ],
+        [
+          0.0,
+          77.85
+        ]
+      ],
+      "bed_contact_mm2": 890.5296,
+      "volume_mm3": 9689.2109,
+      "sections_mm": {
+        "panel": 4.05,
+        "usb_center_z": 14.46616,
+        "usb_width": 11.65,
+        "usb_height": 7.4,
+        "usb_septum": 0.8054
+      }
+    }
+  },
+  "plates": {
+    "Slim_No_Pins": {
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Slim_R8",
+          "stl": "01_Slim_R8.stl",
+          "triangles": 19336,
+          "max_delta_mm": 4.998779310483314e-07,
+          "bounds_on_plate": [
+            [
+              5.6,
+              62.4
+            ],
+            [
+              5.9,
+              102.6
+            ],
+            [
+              0.0,
+              30.4
+            ]
+          ]
+        },
+        {
+          "name": "Prism_Deck_40mm",
+          "stl": "02_Prism_Deck.stl",
+          "triangles": 10710,
+          "max_delta_mm": 4.998779310483314e-07,
+          "bounds_on_plate": [
+            [
+              71.05,
+              122.95
+            ],
+            [
+              8.35,
+              100.15
+            ],
+            [
+              0.0,
+              4.8
+            ]
+          ]
+        },
+        {
+          "name": "Slide_No_Pins",
+          "stl": "03_No_Pins.stl",
+          "triangles": 8252,
+          "max_delta_mm": 4.992675783910272e-07,
+          "bounds_on_plate": [
+            [
+              76.2,
+              115.8
+            ],
+            [
+              118.15,
+              146.18
+            ],
+            [
+              0.0,
+              77.85
+            ]
+          ]
+        }
+      ],
+      "minimum_xy_box_gap_mm": 8.65
+    },
+    "Slim_With_Pins": {
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Slim_R8",
+          "stl": "01_Slim_R8.stl",
+          "triangles": 19336,
+          "max_delta_mm": 4.998779310483314e-07,
+          "bounds_on_plate": [
+            [
+              5.6,
+              62.4
+            ],
+            [
+              5.9,
+              102.6
+            ],
+            [
+              0.0,
+              30.4
+            ]
+          ]
+        },
+        {
+          "name": "Prism_Deck_40mm",
+          "stl": "02_Prism_Deck.stl",
+          "triangles": 10710,
+          "max_delta_mm": 4.998779310483314e-07,
+          "bounds_on_plate": [
+            [
+              71.05,
+              122.95
+            ],
+            [
+              8.35,
+              100.15
+            ],
+            [
+              0.0,
+              4.8
+            ]
+          ]
+        },
+        {
+          "name": "Slide_With_Pins",
+          "stl": "03_With_Pins.stl",
+          "triangles": 9436,
+          "max_delta_mm": 4.992675783910272e-07,
+          "bounds_on_plate": [
+            [
+              76.2,
+              115.8
+            ],
+            [
+              118.15,
+              146.18
+            ],
+            [
+              0.0,
+              77.85
+            ]
+          ]
+        }
+      ],
+      "minimum_xy_box_gap_mm": 8.65
+    },
+    "Slim_R8_Upgrade": {
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Slim_R8",
+          "stl": "01_Slim_R8.stl",
+          "triangles": 19336,
+          "max_delta_mm": 4.998779310483314e-07,
+          "bounds_on_plate": [
+            [
+              5.6,
+              62.4
+            ],
+            [
+              5.9,
+              102.6
+            ],
+            [
+              0.0,
+              30.4
+            ]
+          ]
+        },
+        {
+          "name": "Slide_No_Pins",
+          "stl": "03_No_Pins.stl",
+          "triangles": 8252,
+          "max_delta_mm": 4.992675783910272e-07,
+          "bounds_on_plate": [
+            [
+              76.2,
+              115.8
+            ],
+            [
+              14.15,
+              42.18
+            ],
+            [
+              0.0,
+              77.85
+            ]
+          ]
+        },
+        {
+          "name": "Slide_With_Pins",
+          "stl": "03_With_Pins.stl",
+          "triangles": 9436,
+          "max_delta_mm": 4.992675783910272e-07,
+          "bounds_on_plate": [
+            [
+              76.2,
+              115.8
+            ],
+            [
+              58.15,
+              86.18
+            ],
+            [
+              0.0,
+              77.85
+            ]
+          ]
+        }
+      ],
+      "minimum_xy_box_gap_mm": 13.8
+    },
+    "Slides_Only": {
+      "part_count": 2,
+      "parts": [
+        {
+          "name": "Slide_No_Pins",
+          "stl": "03_No_Pins.stl",
+          "triangles": 8252,
+          "max_delta_mm": 4.992675783910272e-07,
+          "bounds_on_plate": [
+            [
+              8.2,
+              47.8
+            ],
+            [
+              7.15,
+              35.18
+            ],
+            [
+              0.0,
+              77.85
+            ]
+          ]
+        },
+        {
+          "name": "Slide_With_Pins",
+          "stl": "03_With_Pins.stl",
+          "triangles": 9436,
+          "max_delta_mm": 4.992675783910272e-07,
+          "bounds_on_plate": [
+            [
+              61.2,
+              100.8
+            ],
+            [
+              7.15,
+              35.18
+            ],
+            [
+              0.0,
+              77.85
+            ]
+          ]
+        }
+      ],
+      "minimum_xy_box_gap_mm": 13.4
+    }
+  },
+  "calibration": {
+    "Bare_1_0720.stl": {
+      "triangles": 1542,
+      "vertices": 771,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        36.4,
+        7.46,
+        8.85
+      ],
+      "bounds_mm": [
+        [
+          -18.2,
+          18.2
+        ],
+        [
+          3.0,
+          10.46
+        ],
+        [
+          0.0,
+          8.85
+        ]
+      ],
+      "bed_contact_mm2": 254.6156,
+      "volume_mm3": 679.176
+    },
+    "Bare_2_0735.stl": {
+      "triangles": 1676,
+      "vertices": 836,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        36.4,
+        7.61,
+        8.85
+      ],
+      "bounds_mm": [
+        [
+          -18.2,
+          18.2
+        ],
+        [
+          3.0,
+          10.61
+        ],
+        [
+          0.0,
+          8.85
+        ]
+      ],
+      "bed_contact_mm2": 257.3856,
+      "volume_mm3": 684.2407
+    },
+    "Bare_3_0750.stl": {
+      "triangles": 1812,
+      "vertices": 902,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        36.4,
+        7.76,
+        8.85
+      ],
+      "bounds_mm": [
+        [
+          -18.2,
+          18.2
+        ],
+        [
+          3.0,
+          10.76
+        ],
+        [
+          0.0,
+          8.85
+        ]
+      ],
+      "bed_contact_mm2": 260.1556,
+      "volume_mm3": 689.3055
+    },
+    "matched/Bare_2_Slide.stl": {
+      "triangles": 8252,
+      "vertices": 4124,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        39.6,
+        28.03,
+        77.85
+      ],
+      "bounds_mm": [
+        [
+          -19.8,
+          19.8
+        ],
+        [
+          2.15,
+          30.18
+        ],
+        [
+          0.0,
+          77.85
+        ]
+      ],
+      "bed_contact_mm2": 890.5295,
+      "volume_mm3": 6922.6673
+    },
+    "matched/Bare_3_Slide.stl": {
+      "triangles": 8254,
+      "vertices": 4125,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        39.6,
+        28.03,
+        77.85
+      ],
+      "bounds_mm": [
+        [
+          -19.8,
+          19.8
+        ],
+        [
+          2.15,
+          30.18
+        ],
+        [
+          0.0,
+          77.85
+        ]
+      ],
+      "bed_contact_mm2": 890.5295,
+      "volume_mm3": 6898.2638
+    },
+    "matched/Pins_2_Slide.stl": {
+      "triangles": 9436,
+      "vertices": 4716,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        39.6,
+        28.03,
+        77.85
+      ],
+      "bounds_mm": [
+        [
+          -19.8,
+          19.8
+        ],
+        [
+          2.15,
+          30.18
+        ],
+        [
+          0.0,
+          77.85
+        ]
+      ],
+      "bed_contact_mm2": 890.5296,
+      "volume_mm3": 9679.4554
+    },
+    "matched/Pins_3_Slide.stl": {
+      "triangles": 9436,
+      "vertices": 4716,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        39.6,
+        28.03,
+        77.85
+      ],
+      "bounds_mm": [
+        [
+          -19.8,
+          19.8
+        ],
+        [
+          2.15,
+          30.18
+        ],
+        [
+          0.0,
+          77.85
+        ]
+      ],
+      "bed_contact_mm2": 890.5296,
+      "volume_mm3": 9670.0206
+    },
+    "Pins_1_1420.stl": {
+      "triangles": 1542,
+      "vertices": 771,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        36.4,
+        15.46,
+        8.85
+      ],
+      "bounds_mm": [
+        [
+          -18.2,
+          18.2
+        ],
+        [
+          2.0,
+          17.46
+        ],
+        [
+          0.0,
+          8.85
+        ]
+      ],
+      "bed_contact_mm2": 543.2555,
+      "volume_mm3": 1224.788
+    },
+    "Pins_2_1435.stl": {
+      "triangles": 1674,
+      "vertices": 835,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        36.4,
+        15.61,
+        8.85
+      ],
+      "bounds_mm": [
+        [
+          -18.2,
+          18.2
+        ],
+        [
+          2.0,
+          17.61
+        ],
+        [
+          0.0,
+          8.85
+        ]
+      ],
+      "bed_contact_mm2": 546.0256,
+      "volume_mm3": 1229.8528
+    },
+    "Pins_3_1450.stl": {
+      "triangles": 1810,
+      "vertices": 901,
+      "connected_shells": 1,
+      "open_edges": 0,
+      "size_mm": [
+        36.4,
+        15.76,
+        8.85
+      ],
+      "bounds_mm": [
+        [
+          -18.2,
+          18.2
+        ],
+        [
+          2.0,
+          17.76
+        ],
+        [
+          0.0,
+          8.85
+        ]
+      ],
+      "bed_contact_mm2": 548.7956,
+      "volume_mm3": 1234.9176
+    },
+    "Bare_Fit.3mf": {
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Bare_1_0720",
+          "stl": "Bare_1_0720.stl",
+          "triangles": 1542,
+          "max_delta_mm": 4.885253908071263e-07,
+          "bounds_on_plate": [
+            [
+              4.8,
+              41.2
+            ],
+            [
+              6.0,
+              13.46
+            ],
+            [
+              0.0,
+              8.85
+            ]
+          ]
+        },
+        {
+          "name": "Bare_2_0735",
+          "stl": "Bare_2_0735.stl",
+          "triangles": 1676,
+          "max_delta_mm": 4.885253908071263e-07,
+          "bounds_on_plate": [
+            [
+              46.8,
+              83.2
+            ],
+            [
+              6.0,
+              13.61
+            ],
+            [
+              0.0,
+              8.85
+            ]
+          ]
+        },
+        {
+          "name": "Bare_3_0750",
+          "stl": "Bare_3_0750.stl",
+          "triangles": 1812,
+          "max_delta_mm": 4.885253908071263e-07,
+          "bounds_on_plate": [
+            [
+              88.8,
+              125.2
+            ],
+            [
+              6.0,
+              13.76
+            ],
+            [
+              0.0,
+              8.85
+            ]
+          ]
+        }
+      ],
+      "minimum_xy_box_gap_mm": 5.6
+    },
+    "Pins_Fit.3mf": {
+      "part_count": 3,
+      "parts": [
+        {
+          "name": "Pins_1_1420",
+          "stl": "Pins_1_1420.stl",
+          "triangles": 1542,
+          "max_delta_mm": 4.885253908071263e-07,
+          "bounds_on_plate": [
+            [
+              4.8,
+              41.2
+            ],
+            [
+              5.0,
+              20.46
+            ],
+            [
+              0.0,
+              8.85
+            ]
+          ]
+        },
+        {
+          "name": "Pins_2_1435",
+          "stl": "Pins_2_1435.stl",
+          "triangles": 1674,
+          "max_delta_mm": 4.907226553996225e-07,
+          "bounds_on_plate": [
+            [
+              46.8,
+              83.2
+            ],
+            [
+              5.0,
+              20.61
+            ],
+            [
+              0.0,
+              8.85
+            ]
+          ]
+        },
+        {
+          "name": "Pins_3_1450",
+          "stl": "Pins_3_1450.stl",
+          "triangles": 1810,
+          "max_delta_mm": 4.9377441513343e-07,
+          "bounds_on_plate": [
+            [
+              88.8,
+              125.2
+            ],
+            [
+              5.0,
+              20.76
+            ],
+            [
+              0.0,
+              8.85
+            ]
+          ]
+        }
+      ],
+      "minimum_xy_box_gap_mm": 5.6
+    }
+  },
+  "same_deck_as_Slim_R6": true,
+  "deck_geometry_sha256": "51ca637aa1b822f99d0564d872c5cab7273fdf2671de60e8dce44e1c5ad9a5c7"
+}

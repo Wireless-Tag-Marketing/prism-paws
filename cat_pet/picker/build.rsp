@@ -1,0 +1,7 @@
+/target:winexe
+/optimize+
+/out:..\选猫.exe
+/win32icon:..\KuroCat\src-tauri\icons\icon.ico
+/reference:System.Xaml.dll,WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Web.Extensions.dll
+/resource:Picker.xaml,Picker.xaml
+Picker.cs
